@@ -8,9 +8,11 @@ aircraft on similar tracks.
 
 **Live demo:** <https://davidlee-JoJo.github.io/taiwan-airspace-3d/>
 
-> The public demo shows the built-in scenario until a Cloudflare Worker proxy is
-> configured. GitHub Pages is static-only and the free ADS-B APIs do not send
-> CORS headers.
+> The public demo uses a free Cloudflare Worker proxy for live ADS-B. GitHub
+> Pages is static-only and the free ADS-B APIs do not send CORS headers, so the
+> Worker adds CORS, caches responses, and falls back between data sources. If
+> the feed is unavailable, the app automatically shows the built-in demo
+> scenario.
 
 ---
 
