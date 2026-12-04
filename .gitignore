@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/cesium/
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage/
