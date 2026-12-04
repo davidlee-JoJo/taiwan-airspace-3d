@@ -4,6 +4,11 @@ import { useStore } from './store';
 import type { AircraftResponse } from './types';
 
 const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');
+const IS_LOCAL =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1');
+const CAN_FETCH_LIVE = Boolean(API_BASE) || IS_LOCAL;
 const LIVE_INTERVAL_MS = 5000;
 const HIDDEN_INTERVAL_MS = 30000;
 
@@ -27,10 +32,14 @@ export function useAircraftPolling(): void {
     const fetchOnce = async () => {
       if (inFlight || stopped) return;
 
-      if (demoMode) {
+      if (demoMode || !CAN_FETCH_LIVE) {
         ingest({
           source: 'mock',
           fetchedAt: Date.now(),
+          degraded: true,
+          error: demoMode
+            ? undefined
+            : 'No live ADS-B proxy is configured. Showing the demo scenario.',
           aircraft: mockAircraft(),
         });
         return;
